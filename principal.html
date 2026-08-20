@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Generator</title>
+  <link rel="stylesheet" href="stylePrincipal.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <!-- Video de fondo -->
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="outfit_pagina_fondo_loop.mp4" type="video/mp4">
+  </video>
+
+  <header class="site-header">
+    <p class="eyebrow">Outfit Generator</p>
+    <h1>Armá tu look</h1>
+    <p class="header-sub">Subí tus prendas, generá combinaciones y encontrá dónde comprar el resto.</p>
+  </header>
+
+  <main>
+    <!-- Subida de prendas -->
+    <section class="upload-section">
+      <p class="section-eyebrow">Paso 1</p>
+      <h2>Subí tus prendas</h2>
+
+      <div class="upload-group">
+        <div class="upload-group-head">
+          <label for="hatInput">Sombrero / Gorra <span class="optional">(opcional)</span></label>
+          <button class="upload-btn" data-target="hatInput">Cargar</button>
+        </div>
+        <input type="file" id="hatInput" accept="image/*" multiple class="visually-hidden">
+        <div id="hatList" class="item-list"></div>
+      </div>
+
+      <div class="upload-group">
+        <div class="upload-group-head">
+          <label for="torsoInput">Torso</label>
+          <button class="upload-btn" data-target="torsoInput">Cargar</button>
+        </div>
+        <input type="file" id="torsoInput" accept="image/*" multiple class="visually-hidden">
+        <div id="torsoList" class="item-list"></div>
+      </div>
+
+      <div class="upload-group">
+        <div class="upload-group-head">
+          <label for="pantsInput">Piernas</label>
+          <button class="upload-btn" data-target="pantsInput">Cargar</button>
+        </div>
+        <input type="file" id="pantsInput" accept="image/*" multiple class="visually-hidden">
+        <div id="pantsList" class="item-list"></div>
+      </div>
+
+      <div class="upload-group">
+        <div class="upload-group-head">
+          <label for="shoesInput">Zapatillas</label>
+          <button class="upload-btn" data-target="shoesInput">Cargar</button>
+        </div>
+        <input type="file" id="shoesInput" accept="image/*" multiple class="visually-hidden">
+        <div id="shoesList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- Generar outfit -->
+    <section class="outfit-section">
+      <p class="section-eyebrow">Paso 2</p>
+      <h2>Tu outfit</h2>
+
+      <div id="outfitPreview" class="outfit-preview" aria-live="polite">
+        <div class="outfit-placeholder">
+          <span>Todavía no generaste ningún outfit</span>
+        </div>
+      </div>
+
+      <div class="outfit-actions">
+        <button id="generateBtn" class="btn btn-primary">Generar outfit aleatorio</button>
+        <button id="saveBtn" class="btn btn-ghost">Guardar outfit</button>
+        <button id="downloadBtn" class="btn btn-ghost">Descargar outfit</button>
+      </div>
+      <p id="counter">Outfits generados: 0</p>
+    </section>
+
+    <!-- Historial -->
+    <section class="history-section">
+      <p class="section-eyebrow">Paso 3</p>
+      <h2>Mis outfits guardados</h2>
+      <div id="savedOutfits" class="item-list"></div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="map-section">
+      <p class="section-eyebrow">Paso 4</p>
+      <h2>Locales de ropa cercanos</h2>
+      <div id="map"></div>
+    </section>
+
+    <!-- Compartir -->
+    <section class="share-section">
+      <button id="shareBtn" class="btn btn-primary">Compartir outfit en Twitter</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Outfit Generator — Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="scriptPrincipal.js"></script>
+</body>
+</html>

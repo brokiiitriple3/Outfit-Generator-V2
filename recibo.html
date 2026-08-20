@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recibo de compra</title>
+  <link rel="stylesheet" href="recibo.css">
+</head>
+<body>
+
+  <div class="recibo" id="reciboBox">
+    <h1>Recibo de compra</h1>
+    <p id="reciboFecha">Cargando...</p>
+    <div id="reciboItems"></div>
+    <div class="total" id="reciboTotal"></div>
+    <button class="volver" onclick="window.location.href='index.html'">← Volver a la tienda</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('og_last_receipt') || 'null');
+    const itemsBox = document.getElementById('reciboItems');
+    const fecha = document.getElementById('reciboFecha');
+    const total = document.getElementById('reciboTotal');
+
+    if (!data) {
+      itemsBox.innerHTML = '<p>No hay ningún recibo reciente.</p>';
+      fecha.textContent = '';
+      total.textContent = '';
+    } else {
+      fecha.textContent = 'Fecha: ' + data.date;
+
+      data.items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <span>${it.title} ×${it.qty}</span>
+          <span>$${it.subtotal.toLocaleString()}</span>
+        `;
+        itemsBox.appendChild(div);
+      });
+
+      total.textContent = 'Total: $' + data.total.toLocaleString();
+    }
+  </script>
+
+</body>
+</html>
